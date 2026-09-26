@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hireos-api
+    env: docker
+    region: ohio
+    plan: free # Uses the free tier for web service
+    dockerContext: hireos-backend
+    dockerfilePath: ./hireos-backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      # REMINDER: Add ANTHROPIC_API_KEY and GROQ_API_KEY in the Render dashboard manually!
